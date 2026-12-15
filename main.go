@@ -9,6 +9,7 @@ func Simulate(z []Zone, from,to,n int, cost float64)(Result,error){
  if n>z[from].Vehicles{return Result{},fmt.Errorf("insufficient vehicles")}
  z[from].Vehicles-=n;z[to].Vehicles+=n
  r:=Result{Cost:float64(n)*cost}
+ if math.IsInf(r.Cost,0){return Result{},fmt.Errorf("cost overflow")} 
  for _,v:=range z {s:=v.Vehicles;if s>v.Demand{s=v.Demand};r.Served+=s;r.Waiting+=v.Demand-s}
  return r,nil
 }
